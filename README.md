@@ -905,3 +905,24 @@ critical sections, bounded buffers, race-condition prevention and deadlock
 avoidance in a practical banking workflow.*
 
 </div>
+
+
+---
+
+<a name="author-license"></a>
+
+## 👤 Author & License
+
+**Muhammad Taha Khuwaja**
+
+- **GitHub:** [@muhammad-taha-5](https://github.com/muhammad-taha-5)
+- **LinkedIn:** [Muhammad Taha Khuwaja](https://www.linkedin.com/in/muhammad-taha-khuwaja-/)
+
+Released under the **MIT License**. See the `LICENSE` file for details.
+
+<div align="center">
+
+*Amaanat: Every Act of Kindness, Verified & Delivered.* 🤍
+
+</div>
+
