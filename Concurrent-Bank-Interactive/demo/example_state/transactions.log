@@ -1,0 +1,9 @@
+TX=1 | 2026-12-30 09:08:01 UTC | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=1000 | SUCCESS | Reason=NONE | Producer=139951247935168 | Worker=1/139951256327872
+TX=2 | 2026-12-30 09:08:01 UTC | Customer=1 | WITHDRAW | Source=101 | Destination=0 | Amount=200 | SUCCESS | Reason=NONE | Producer=139951247935168 | Worker=3/139951273113280
+TX=3 | 2026-12-30 09:08:01 UTC | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=300 | SUCCESS | Reason=NONE | Producer=139951247935168 | Worker=4/139951222757056
+TX=5 | 2026-12-30 09:08:01 UTC | Customer=2 | DEPOSIT | Source=102 | Destination=0 | Amount=200 | SUCCESS | Reason=NONE | Producer=139951239542464 | Worker=2/139951264720576
+TX=7 | 2026-12-30 09:08:01 UTC | Customer=2 | TRANSFER | Source=102 | Destination=101 | Amount=50 | SUCCESS | Reason=NONE | Producer=139951239542464 | Worker=2/139951264720576
+TX=4 | 2026-12-30 09:08:01 UTC | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=100 | SUCCESS | Reason=NONE | Producer=139951247935168 | Worker=2/139951264720576
+TX=6 | 2026-12-30 09:08:01 UTC | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=50 | SUCCESS | Reason=NONE | Producer=139951247935168 | Worker=2/139951264720576
+TX=8 | 2026-12-30 09:08:01 UTC | Customer=3 | WITHDRAW | Source=103 | Destination=0 | Amount=5000 | REJECTED | Reason=INSUFFICIENT_FUNDS | Producer=139951231149760 | Worker=4/139951222757056
+TX=9 | 2026-12-30 09:08:01 UTC | Customer=3 | DEPOSIT | Source=103 | Destination=0 | Amount=25 | SUCCESS | Reason=NONE | Producer=139951231149760 | Worker=4/139951222757056

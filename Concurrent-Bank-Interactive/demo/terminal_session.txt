@@ -1,0 +1,449 @@
+[SYSTEM] Loaded 0 customers, 0 accounts, 0 past transactions.
+[SYSTEM] Started 3 worker threads (queue capacity 5).
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 1
+Customer name: Ali Khan
+[CREATED] Customer ID=1. Customer producer thread started.
+Customer ID=1 | Name=Ali Khan | Producer=ACTIVE | pthread=139951247935168 | Waiting=0 | Submitted=0
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 2
+Customer ID (owner): 1
+Initial balance: 5000
+[CREATED] Account ID=101 | Customer ID=1 | Balance=5000
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 1
+Customer name: Sara Ahmed
+[CREATED] Customer ID=2. Customer producer thread started.
+Customer ID=2 | Name=Sara Ahmed | Producer=ACTIVE | pthread=139951239542464 | Waiting=0 | Submitted=0
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 2
+Customer ID (owner): 2
+Initial balance: 3000
+[CREATED] Account ID=102 | Customer ID=2 | Balance=3000
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 1
+Customer name: Hassan
+[CREATED] Customer ID=3. Customer producer thread started.
+Customer ID=3 | Name=Hassan | Producer=ACTIVE | pthread=139951231149760 | Waiting=0 | Submitted=0
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 2
+Customer ID (owner): 3
+Initial balance: 800
+[CREATED] Account ID=103 | Customer ID=3 | Balance=800
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 13
+New worker count [1-32]: 4
+[SYSTEM] Waiting for pending requests before changing worker count.
+[SYSTEM] Worker threads configured: 4 (requested 4).
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 6
+Customer ID: 1
+Account ID: 101
+Amount: 1000
+[SUBMITTED] Transaction ID=1
+TX=1 | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=1000 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=1/pthread=139951256327872 | Completed=2026-12-30 09:08:01 UTC
+Account ID=101 | Customer ID=1 (Ali Khan) | Balance=6000
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 7
+Customer ID: 1
+Account ID: 101
+Amount: 200
+[SUBMITTED] Transaction ID=2
+TX=2 | Customer=1 | WITHDRAW | Source=101 | Destination=0 | Amount=200 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=3/pthread=139951273113280 | Completed=2026-12-30 09:08:01 UTC
+Account ID=101 | Customer ID=1 (Ali Khan) | Balance=5800
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 8
+Customer ID: 1
+Source account ID: 101
+Destination account ID: 102
+Amount: 300
+[SUBMITTED] Transaction ID=3
+TX=3 | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=300 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=4/pthread=139951222757056 | Completed=2026-12-30 09:08:01 UTC
+Account ID=101 | Customer ID=1 (Ali Khan) | Balance=5500
+Account ID=102 | Customer ID=2 (Sara Ahmed) | Balance=3300
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 9
+Number of transactions [1-10000]: 6
+
+Prepare transaction 1/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 1
+Customer ID: 1
+Account ID: 101
+Amount: 100
+
+Prepare transaction 2/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 1
+Customer ID: 2
+Account ID: 102
+Amount: 200
+
+Prepare transaction 3/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 3
+Customer ID: 1
+Source account ID: 101
+Destination account ID: 102
+Amount: 50
+
+Prepare transaction 4/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 3
+Customer ID: 2
+Source account ID: 102
+Destination account ID: 101
+Amount: 50
+
+Prepare transaction 5/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 2
+Customer ID: 3
+Account ID: 103
+Amount: 5000
+
+Prepare transaction 6/6
+Type (1 Deposit, 2 Withdraw, 3 Transfer): 1
+Customer ID: 3
+Account ID: 103
+Amount: 25
+[SUBMITTED] 6 transactions. IDs=4 to 9
+Wait for batch? (1 Yes, 0 Continue in background): 1
+TX=4 | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=100 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=5 | Customer=2 | DEPOSIT | Source=102 | Destination=0 | Amount=200 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951239542464 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=6 | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=50 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=7 | Customer=2 | TRANSFER | Source=102 | Destination=101 | Amount=50 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951239542464 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=8 | Customer=3 | WITHDRAW | Source=103 | Destination=0 | Amount=5000 | REJECTED | Reason=INSUFFICIENT_FUNDS
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951231149760 | Worker=4/pthread=139951222757056 | Completed=2026-12-30 09:08:01 UTC
+TX=9 | Customer=3 | DEPOSIT | Source=103 | Destination=0 | Amount=25 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951231149760 | Worker=4/pthread=139951222757056 | Completed=2026-12-30 09:08:01 UTC
+[BATCH] Completed 5 successful, 1 rejected.
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 10
+Transaction ID: 4
+TX=4 | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=100 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 11
+Account ID: 101
+Transaction history for Account 101
+TX=1 | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=1000 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=1/pthread=139951256327872 | Completed=2026-12-30 09:08:01 UTC
+TX=2 | Customer=1 | WITHDRAW | Source=101 | Destination=0 | Amount=200 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=3/pthread=139951273113280 | Completed=2026-12-30 09:08:01 UTC
+TX=3 | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=300 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=4/pthread=139951222757056 | Completed=2026-12-30 09:08:01 UTC
+TX=4 | Customer=1 | DEPOSIT | Source=101 | Destination=0 | Amount=100 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=6 | Customer=1 | TRANSFER | Source=101 | Destination=102 | Amount=50 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951247935168 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+TX=7 | Customer=2 | TRANSFER | Source=102 | Destination=101 | Amount=50 | SUCCESS | Reason=NONE
+  Created=2026-12-30 09:08:01 UTC | Producer pthread=139951239542464 | Worker=2/pthread=139951264720576 | Completed=2026-12-30 09:08:01 UTC
+Matching transactions: 6
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 14
+Customer threads: 3 active / 3 customers | Submitting=0 | Mailbox pending=0
+Worker threads: 4 | Busy=0 | Peak concurrent workers=1 | Processed=9
+Queue: 0/5 | OPEN | Peak occupancy=4 | Waiting producers=0 | Waiting workers=4
+Condition waits: producer=0 | worker=13
+History: total=9 | Pending=0 | Processing=0 | Successful=8 | Rejected=1
+Customer ID=1 | Name=Ali Khan | Producer=ACTIVE | pthread=139951247935168 | Waiting=0 | Submitted=5
+Customer ID=2 | Name=Sara Ahmed | Producer=ACTIVE | pthread=139951239542464 | Waiting=0 | Submitted=2
+Customer ID=3 | Name=Hassan | Producer=ACTIVE | pthread=139951231149760 | Waiting=0 | Submitted=2
+Worker 1 | pthread=139951256327872 | IDLE | Processed=1
+Worker 2 | pthread=139951264720576 | IDLE | Processed=4
+Worker 3 | pthread=139951273113280 | IDLE | Processed=1
+Worker 4 | pthread=139951222757056 | IDLE | Processed=3
+
+============================================
+    CONCURRENT BANK TRANSACTION SYSTEM
+============================================
+ 1. Create Customer
+ 2. Create Bank Account
+ 3. View / Search Customers
+ 4. View All Accounts
+ 5. Search Account by ID
+ 6. Deposit Money (Credit)
+ 7. Withdraw Money (Debit)
+ 8. Transfer Money
+ 9. Submit Multiple Transactions in Parallel
+10. Search Transaction by ID
+11. View Account Transaction History
+12. View All Transactions
+13. Configure Worker Threads
+14. View Active Threads and Queue Status
+15. Save and Exit
+============================================
+Enter your choice: 15
+[SYSTEM] Finishing pending transactions.
+[SAVING] Saved customers, accounts and transaction history.
+[SYSTEM] Total history: 8 successful, 1 rejected.
+[SYSTEM] Shutdown complete.

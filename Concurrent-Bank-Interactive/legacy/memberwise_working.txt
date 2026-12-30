@@ -1,0 +1,439 @@
+Member 1
+Account Management
+
+Account Management & File Handling
+Files: account.c, account.h, accounts.txt
+
+Main responsibility: Manage bank accounts, account balances, account-level mutex initialization, and persistent account storage.
+Functionalities and tasks
+1. Account data structure
+
+Create a shared account structure containing:
+- Account ID
+- Account balance
+- Account-specific mutex (pthread_mutex_t)
+Every account will have its own mutex so multiple workers cannot simultaneously modify the same account without synchronization.
+
+2. Load accounts from file
+- Read account records from accounts.txt when the program starts.
+- Store the loaded accounts in a shared array or suitable data structure.
+- Count the total number of successfully loaded accounts.
+- Make account records accessible to all threads.
+Example accounts.txt:
+101 5000
+102 8000
+103 12000
+
+
+3. Account lookup
+
+Implement:
+find_account(int id);
+
+
+This function searches for an account using its ID and returns the account information or an appropriate not-found result.
+
+4. Mutex initialization and cleanup
+- Initialize the mutex of every account using pthread_mutex_init().
+- Make the account mutex available to transaction-processing functions.
+- Destroy each mutex using pthread_mutex_destroy() after all threads finish.
+5. Final balance persistence
+- Save the updated balances back to accounts.txt.
+- Perform saving only after all worker threads have completed.
+- Handle file-writing errors.
+6. Error handling
+
+Handle:
+- Missing account file.
+- Incorrect file format.
+- Duplicate account IDs.
+- Negative or invalid initial balances.
+- Maximum account capacity.
+- File reading and writing failures.
+Final deliverables
+- account.h
+- account.c
+- accounts.txt
+- Account structure and account lookup functions.
+- Account mutex initialization and destruction.
+- Account loading and saving functionality.
+Viva topics:
+- Shared resources.
+- Shared memory.
+- Data initialization.
+- Mutex initialization.
+- Critical sections involving account records.
+
+Member 2
+Customer Threads & Queue
+
+Transaction Queue & Customer Thread Management
+Files: queue.c, queue.h, customer.c, transactions.txt
+
+Main responsibility: Create customer threads and implement the shared bounded transaction queue through which customers submit their transaction requests.
+Functionalities and tasks
+1. Transaction data structure
+
+Define a transaction structure containing:
+- Customer ID.
+- Transaction type (Deposit, Withdrawal, Transfer).
+- Source account ID.
+- Destination account ID.
+- Transaction amount.
+This structure will be shared with Member 3, who will process the transactions.
+
+2. Bounded circular transaction queue
+- Create a fixed-size circular queue.
+- Store pending transactions in the queue.
+- Maintain front, rear, and count variables.
+- Prevent inserting transactions when the queue is full.
+- Prevent removing transactions when the queue is empty.
+Example:
+Queue Capacity = 5
+
+[T1] [T2] [T3] [T4] [T5]
+
+
+3. Queue synchronization
+
+Create:
+- One queue mutex.
+- not_full condition variable.
+- not_empty condition variable.
+These will coordinate customer and worker threads.
+
+4. Implement enqueue()
+
+Customers use this function to submit transactions.
+- Lock the queue mutex.
+- If the queue is full, wait on not_full.
+- Insert the transaction.
+- Update the rear and count.
+- Signal not_empty.
+- Unlock the mutex.
+5. Implement dequeue()
+
+Workers use this function to retrieve transactions.
+- Lock the queue mutex.
+- If the queue is empty and the queue is still open, wait on not_empty.
+- Remove the next transaction.
+- Update the front and count.
+- Signal not_full.
+- Unlock the mutex.
+Important: Both condition-variable waits must be inside while loops, not if statements. This handles spurious wakeups and rechecks the queue condition safely.
+
+6. Customer thread creation
+
+Create separate customer threads using pthread_create().
+
+For example:
+Customer 1 → Thread 1
+Customer 2 → Thread 2
+Customer 3 → Thread 3
+
+
+Each customer thread will submit its assigned transaction requests into the shared queue using enqueue().
+
+7. Transaction input file
+
+Use transactions.txt to store customer requests.
+
+Example format:
+1 DEPOSIT 101 0 500
+2 TRANSFER 101 102 200
+3 WITHDRAW 102 0 5000
+
+
+Format:
+CustomerID Type SourceID DestinationID Amount
+
+
+For deposit and withdrawal, destination ID can be 0.
+
+Recommended implementation: The main program should load and validate the input records' basic file format, then assign each customer's transactions to its corresponding customer thread. This avoids multiple customer threads competing to read the same file and accidentally processing the same record.
+
+8. Queue shutdown mechanism
+
+Implement:
+queue_close();
+
+
+- Maintain a queue-closed flag.
+- After all customer threads finish submitting transactions, close the queue.
+- Use pthread_cond_broadcast() to wake all waiting workers.
+- Workers should finish processing existing queued transactions before exiting.
+- Ensure that no worker remains blocked forever.
+Final deliverables
+- queue.h
+- queue.c
+- customer.c
+- transactions.txt
+- Circular bounded queue.
+- enqueue() and dequeue().
+- Queue mutex and condition variables.
+- Customer thread creation.
+- Queue shutdown implementation.
+Viva topics:
+- Producer-consumer problem.
+- Bounded buffer problem.
+- Circular queue.
+- POSIX threads.
+- Mutex and condition variables.
+- pthread_cond_wait().
+- pthread_cond_signal().
+- pthread_cond_broadcast().
+
+Member 3
+Transaction Processing
+
+Transaction Processing, Synchronization & Deadlock Prevention
+Files: worker.c, transaction.c
+
+Main responsibility: Retrieve transactions from the shared queue, execute banking operations, validate requests, and maintain consistent account balances through synchronization.
+Functionalities and tasks
+1. Worker thread implementation
+- Create multiple worker threads using pthread_create().
+- Each worker repeatedly calls dequeue() to retrieve transactions.
+- Process the retrieved transaction.
+- Continue processing until the queue is closed and empty.
+- Exit safely when no more transactions remain.
+2. Deposit operation
+
+Implement:
+deposit(account_id, amount);
+
+
+- Find the requested account.
+- Lock its account mutex.
+- Validate the amount.
+- Add the deposit amount to the balance.
+- Unlock the account mutex.
+- Return transaction status.
+3. Withdrawal operation
+
+Implement:
+withdraw(account_id, amount);
+
+
+- Find the requested account.
+- Lock its account mutex.
+- Check available balance.
+- Reject the transaction if funds are insufficient.
+- Otherwise subtract the amount.
+- Unlock the account mutex.
+- Return transaction status.
+4. Transfer operation
+
+Implement:
+transfer(source_id, destination_id, amount);
+
+
+A transfer requires two account locks.
+- Find both accounts.
+- Reject invalid or identical account IDs.
+- Determine which account has the smaller ID.
+- Lock the smaller-ID account first.
+- Lock the larger-ID account second.
+- Check the source account's available balance.
+- Deduct money from the source account.
+- Add money to the destination account.
+- Release both mutexes.
+Deadlock prevention example:
+Customer A requests: 101 → 102
+
+Customer B requests: 102 → 101
+
+Both transfers must follow the same locking order:
+Account 101
+
+LOCK FIRST
+
+Account 102
+
+LOCK SECOND
+
+
+This prevents circular lock acquisition and avoids deadlock between opposite transfers.
+
+5. Transaction validation
+
+Every transaction must be validated before modifying balances.
+- Amount must be greater than zero.
+- Account IDs must exist.
+- Withdrawals must not exceed available balance.
+- Transfers must not exceed source account balance.
+- Source and destination accounts must be different.
+- Invalid transaction types must be rejected.
+6. Race condition prevention
+- Protect balance checks and updates with account mutexes.
+- Keep the check and corresponding balance modification inside the same critical section.
+- Ensure two workers cannot corrupt the same account balance.
+7. Transaction result
+
+After processing, return a clear result:
+SUCCESS
+REJECTED
+
+
+The result should contain enough information for Member 4 to log and display the transaction.
+Final deliverables
+- worker.c
+- transaction.c
+- Worker thread functions.
+- Deposit, withdrawal, and transfer functions.
+- Transaction validation.
+- Account-level synchronization.
+- Deadlock prevention.
+- Safe worker termination.
+Viva topics:
+- Critical section.
+- Race conditions.
+- Mutex locks.
+- Atomicity.
+- Deadlock.
+- Lock ordering.
+- Deadlock prevention.
+- Concurrent transaction execution.
+
+Member 4
+Main System & Integration
+
+Transaction Logging, Main Program, Integration & Testing
+Files: logger.c, main.c, Makefile, README.md
+
+Main responsibility: Coordinate the complete application, initialize system components, manage logging, integrate all modules, and test the final project.
+Functionalities and tasks
+1. Main program
+
+Develop the main() function to coordinate the entire application.
+
+2. System initialization
+- Load accounts using Member 1's functions.
+- Load transaction requests from transactions.txt.
+- Initialize the transaction queue.
+- Initialize the logging system.
+- Create worker threads.
+- Create customer threads.
+3. Transaction logging
+
+Implement:
+log_transaction(transaction, status);
+
+
+- Create transactions.log.
+- Use a dedicated logging mutex.
+- Record successful transactions.
+- Record rejected transactions.
+- Prevent multiple workers from writing to the log simultaneously.
+Example log:
+Customer 1 | DEPOSIT | Account 101 | 500 | SUCCESS
+Customer 2 | TRANSFER | 101 -> 102 | 200 | SUCCESS
+Customer 3 | WITHDRAW | Account 102 | 5000 | REJECTED
+
+
+4. Console output
+
+Display system messages in a readable format:
+[SYSTEM] Loaded 3 accounts.
+[SYSTEM] Starting 3 workers.
+
+Customer 1: Deposit 500 into Account 101. SUCCESS.
+Customer 2: Transfer 200 from Account 101 to 102. SUCCESS.
+Customer 3: Withdraw 5000 from Account 102. REJECTED.
+
+[SYSTEM] All transactions processed.
+[SAVING] Final balances saved to accounts.txt.
+
+
+5. Correct execution and shutdown order
+
+The main program must follow this sequence:
+Step	Operation
+1	Load accounts
+2	Initialize queue and logger
+3	Create worker threads
+4	Create customer threads
+5	Join all customer threads
+6	Close queue and broadcast conditions
+7	Join all worker threads
+8	Save final account balances
+9	Destroy mutexes and condition variables
+10	Close files and release resources
+6. Testing and debugging
+
+Test the following scenarios:
+- Multiple customers depositing simultaneously.
+- Multiple withdrawals from the same account.
+- Opposite transfers (101 → 102 and 102 → 101).
+- Insufficient balance.
+- Invalid account ID.
+- Zero and negative amounts.
+- Same source and destination account.
+- Full transaction queue.
+- Empty transaction queue.
+- Queue shutdown while workers are waiting.
+- Correct final balances.
+- Correct successful and rejected logs.
+7. Thread sanitizer
+
+Compile with ThreadSanitizer to help detect data races:
+gcc -Wall -Wextra -g -fsanitize=thread \
+main.c account.c queue.c customer.c \
+worker.c transaction.c logger.c \
+-pthread -o bank_system
+
+
+Run:
+./bank_system
+
+
+Note: ThreadSanitizer is a testing aid, not proof that the program is free from every synchronization or deadlock issue.
+
+8. Project documentation
+- Create Makefile for compilation.
+- Create README.md explaining project objectives, architecture, features, file structure, compilation, and execution.
+- Combine all members' report sections.
+- Prepare final presentation and demonstration.
+Final deliverables
+- main.c
+- logger.c
+- Makefile
+- README.md
+- transactions.log
+- Integrated project.
+- Test cases and results.
+- Final report and presentation.
+Viva topics:
+- Thread lifecycle.
+- Main-thread coordination.
+- Thread joining.
+- Logging synchronization.
+- Integration testing.
+- Race detection.
+- Resource cleanup.
+
+3. Final project file structure
+This is the combined file structure I recommend. Each member will work on separate files, making integration easier.
+Concurrent-Bank-Transaction-System/
+│
+├── main.c
+│
+├── account.h
+├── account.c
+│
+├── queue.h
+├── queue.c
+│
+├── customer.c
+│
+├── worker.c
+├── transaction.c
+│
+├── logger.c
+│
+├── accounts.txt
+├── transactions.txt
+├── transactions.log
+│
+├── Makefile
+└── README.md

@@ -1,0 +1,30 @@
+Selected actual console lines from the 600-request menu demo.
+[SYSTEM] Loaded 0 customers, 0 accounts, 0 past transactions.
+[SYSTEM] Started 6 worker threads (queue capacity 5).
+Customer ID=1 | Name=Ali | Producer=ACTIVE | pthread=139794320815808 | Waiting=0 | Submitted=0
+Customer ID=2 | Name=Sara | Producer=ACTIVE | pthread=139794312423104 | Waiting=0 | Submitted=0
+Customer ID=3 | Name=Hassan | Producer=ACTIVE | pthread=139794304030400 | Waiting=0 | Submitted=0
+Wait for batch? (1 Yes, 0 Continue in background): [BATCH] Completed 600 successful, 0 rejected.
+Enter your choice: Customer threads: 3 active / 3 customers | Submitting=0 | Mailbox pending=0
+Worker threads: 6 | Busy=0 | Peak concurrent workers=6 | Processed=600
+Queue: 0/5 | OPEN | Peak occupancy=5 | Waiting producers=0 | Waiting workers=6
+Condition waits: producer=187 | worker=172
+History: total=600 | Pending=0 | Processing=0 | Successful=600 | Rejected=0
+Customer ID=1 | Name=Ali | Producer=ACTIVE | pthread=139794320815808 | Waiting=0 | Submitted=300
+Customer ID=2 | Name=Sara | Producer=ACTIVE | pthread=139794312423104 | Waiting=0 | Submitted=150
+Customer ID=3 | Name=Hassan | Producer=ACTIVE | pthread=139794304030400 | Waiting=0 | Submitted=150
+Worker 1 | pthread=139794371172032 | IDLE | Processed=73
+Worker 2 | pthread=139794362779328 | IDLE | Processed=84
+Worker 3 | pthread=139794354386624 | IDLE | Processed=145
+Worker 4 | pthread=139794345993920 | IDLE | Processed=76
+Worker 5 | pthread=139794337601216 | IDLE | Processed=114
+Worker 6 | pthread=139794329208512 | IDLE | Processed=108
+Enter your choice: [SYSTEM] Finishing pending transactions.
+[SAVING] Saved customers, accounts and transaction history.
+[SYSTEM] Total history: 600 successful, 0 rejected.
+[SYSTEM] Shutdown complete.
+
+Saved accounts.txt:
+101	1	1150
+102	2	1000
+103	3	1150

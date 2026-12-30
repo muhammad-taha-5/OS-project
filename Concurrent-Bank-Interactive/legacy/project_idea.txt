@@ -1,0 +1,21 @@
+6. Concurrent Bank Transaction Processing System
+The objective of this project is to simulate multiple bank customers performing deposits, withdrawals and transfers at the same time. The system demonstrates how operating systems coordinate concurrent access to shared resources while maintaining consistent account balances.
+Key Features:
+1.  Customer Threads: Create multiple POSIX threads to represent customers submitting transactions concurrently.
+2.  Shared Account Records: Maintain account IDs and balances in a shared data structure initialized from a text file.
+3.  Transaction Queue: Store pending transactions in a shared bounded queue. Use condition variables to wait when the queue is empty or full.
+4.  Account Synchronization: Assign a mutex to each account so that balance checks and updates are performed atomically.
+5.  Deadlock Prevention: For transfers, acquire both account locks in ascending account-ID order and release them after the transaction completes.
+6.  Transaction Validation: Reject invalid amounts, unknown accounts and withdrawals or transfers exceeding the available balance.
+7.  Persistent Logging: Record successful and rejected transactions using a protected log file. After joining all threads, save final balances.
+The system illustrates critical sections, race condition prevention, condition variables and deadlock avoidance through a familiar real-world scenario.
+Sample Output:
+[SYSTEM] Loaded 3 accounts. Starting 3 workers.
+Customer 1: Deposit 500 into Account 101. SUCCESS.
+Customer 2: Transfer 200 from Account 101 to 102. SUCCESS.
+Customer 3: Withdraw 5000 from Account 102. REJECTED.
+[SYSTEM] All transactions processed.
+[SAVING] Final balances saved to accounts.txt.
+Note: Make sure all the features are implemented regardless of sample output.
+
+ 

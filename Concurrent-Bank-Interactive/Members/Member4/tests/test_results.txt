@@ -1,0 +1,47 @@
+Member-wise organized project verification
+gcc (Debian 14.2.0-19) 14.2.0
+All C source files grouped under Members/Member1..4.
+
+=== Fresh build and full menu integration tests ===
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -g -I. -I Members/Member1 -I Members/Member2 -I Members/Member3 -I Members/Member4 -pthread Members/Member4/main.c Members/Member4/menu.c Members/Member4/storage.c Members/Member4/logger.c Members/Member1/account.c Members/Member2/queue.c Members/Member2/customer.c Members/Member3/transaction.c Members/Member3/history.c Members/Member3/worker.c -o bank_system
+python3 Members/Member4/tests/test_system.py ./bank_system
+PASS: all individual menu actions, validation reasons and restart IDs
+PASS: 5017 submitted requests, peak 6 busy workers, capacity 5, exact logs and balances
+PASS: EOF drains background requests and joins all threads
+PASS: legacy IDs and balances preserved without automatic transaction replay
+PASS: malformed/duplicate data, lock conflicts, stale checkpoint and logger failures
+PASS: failed atomic save leaves previous path and removes temporary file
+All interactive banking tests passed.
+
+=== ThreadSanitizer ===
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -g -O1 -fsanitize=thread -I. -I Members/Member1 -I Members/Member2 -I Members/Member3 -I Members/Member4 -pthread Members/Member4/main.c Members/Member4/menu.c Members/Member4/storage.c Members/Member4/logger.c Members/Member1/account.c Members/Member2/queue.c Members/Member2/customer.c Members/Member3/transaction.c Members/Member3/history.c Members/Member3/worker.c -o bank_system_tsan
+TSAN_OPTIONS=halt_on_error=1 python3 Members/Member4/tests/test_system.py ./bank_system_tsan
+PASS: all individual menu actions, validation reasons and restart IDs
+PASS: 5017 submitted requests, peak 6 busy workers, capacity 5, exact logs and balances
+PASS: EOF drains background requests and joins all threads
+PASS: legacy IDs and balances preserved without automatic transaction replay
+PASS: malformed/duplicate data, lock conflicts, stale checkpoint and logger failures
+PASS: failed atomic save leaves previous path and removes temporary file
+All interactive banking tests passed.
+
+=== AddressSanitizer and UndefinedBehaviorSanitizer (leak detection disabled) ===
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined -I. -I Members/Member1 -I Members/Member2 -I Members/Member3 -I Members/Member4 -pthread Members/Member4/main.c Members/Member4/menu.c Members/Member4/storage.c Members/Member4/logger.c Members/Member1/account.c Members/Member2/queue.c Members/Member2/customer.c Members/Member3/transaction.c Members/Member3/history.c Members/Member3/worker.c -o bank_system_sanitize
+ASAN_OPTIONS=detect_leaks=0 python3 Members/Member4/tests/test_system.py ./bank_system_sanitize
+PASS: all individual menu actions, validation reasons and restart IDs
+PASS: 5017 submitted requests, peak 6 busy workers, capacity 5, exact logs and balances
+PASS: EOF drains background requests and joins all threads
+PASS: legacy IDs and balances preserved without automatic transaction replay
+PASS: malformed/duplicate data, lock conflicts, stale checkpoint and logger failures
+PASS: failed atomic save leaves previous path and removes temporary file
+All interactive banking tests passed.
+
+=== Direct execution from Member4/tests directory ===
+PASS: all individual menu actions, validation reasons and restart IDs
+PASS: 5017 submitted requests, peak 6 busy workers, capacity 5, exact logs and balances
+PASS: EOF drains background requests and joins all threads
+PASS: legacy IDs and balances preserved without automatic transaction replay
+PASS: malformed/duplicate data, lock conflicts, stale checkpoint and logger failures
+PASS: failed atomic save leaves previous path and removes temporary file
+All interactive banking tests passed.
+
+All verification commands completed successfully.
